@@ -68,3 +68,8 @@ mutants/
 !infra/indico-containers/indico-prod/indico.conf
 !infra/indico-containers/indico-prod/logging.yaml
 !infra/indico-containers/indico-prod/nginx.conf
+
+# The unit-report exception above must not expose Playwright/k6 outputs (traces contain API tokens).
+tests/team/reports/e2e/
+tests/team/reports/perf/
+tests/team/reports/api/

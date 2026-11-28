@@ -46,7 +46,7 @@ bash tests/team/seed/reset.sh # wipe + seed; writes tests/team/.env.test (tokens
 The containers run Indico 3.3.14 from PyPI, but **`indico/modules/rb` is bind-mounted from this repo**. After changing
 room-booking code, run `docker compose restart indico-web indico-celery` (in `infra/indico-containers/indico-prod`).
 
-Test accounts (synthetic): `admin`, `user1` (booker), `mgr1` (R1 moderator). Password is `<username>-Pass123!`.
+Test accounts (synthetic): `admin`, `user1` (booker), `mgr1` (R1 moderator). Password is `<username>-Pass123!-sqe`.
 
 ### Reset between runs
 

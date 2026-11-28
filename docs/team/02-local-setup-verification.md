@@ -36,7 +36,7 @@ cd infra/indico-containers/indico-prod && docker compose down        # add -v to
 ```
 
 Seed data (`tests/team/seed/seed_rb.py`):
-- users `admin`, `user1` and `mgr1` (password `<username>-Pass123!`)
+- users `admin`, `user1` and `mgr1` (password `<username>-Pass123!-sqe`)
 - location "SQE Campus" and room **R1**: reservable, public, **needs confirmation**, `booking_limit_days = 7`
 - `mgr1` holds the room `moderate` permission
 - personal API tokens with scope `full:everything` for user1 and mgr1
