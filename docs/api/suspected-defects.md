@@ -1,6 +1,6 @@
 # API failures and contract mismatches
 
-Recorded from the final local run on 2026-11-28. The assertions and generated expected statuses were kept unchanged. The run exercised 284 generated EP/BVA cases, 80 decision-table combinations, 9 state-transition cases, and 5 additional workflow/role/repeat-request tests: **341 passed, 37 failed, 0 errors** in 401.97 seconds. The raw pytest transcript is in [api-pytest-run.txt](evidence/api-pytest-run.txt).
+Updated from the latest full local run on 2026-11-28. The assertions and generated expected statuses were kept unchanged. It exercised 284 generated EP/BVA cases, 80 decision-table combinations, 9 state-transition cases, workflow and role checks, and four coverage probes: **345 passed, 37 failed, 0 errors** in 367.97 seconds. The raw transcript is [api-pytest-final-run.txt](evidence/api-pytest-final-run.txt). The earlier 378-test transcript remains at [api-pytest-run.txt](evidence/api-pytest-run.txt); it is not the latest run.
 
 The tests read the shared `Reservation` back after every rejected request and after every successful create or state change. The rejection read-backs stayed unchanged for the failed rejection cases. The X-Requested-With action cases were accepted by the app and the read-back showed the reservation changed from pending to accepted. Both duplicate-create checks read back the successful records and confirmed distinct records.
 
@@ -24,7 +24,8 @@ The tests read the shared `Reservation` back after every rejected request and af
 - All **80/80** generated decision-table combinations passed.
 - All **9/9** explicit allowed/disallowed state-transition cases passed, including unchanged-state checks for disallowed transitions.
 - The cross-workflow read/update/read test and both lower-role denial tests passed.
-- The focused recurrence/date/direct-booking builder check passed **6/6** cases before the final run. It is not included in the 378-test full-suite total.
+- All **4/4** added API coverage probes passed in the latest run.
+- The focused recurrence/date/direct-booking builder check passed **6/6** cases before the final run. It is separate from the 382-test full-suite total.
 
 ## Review notes
 
