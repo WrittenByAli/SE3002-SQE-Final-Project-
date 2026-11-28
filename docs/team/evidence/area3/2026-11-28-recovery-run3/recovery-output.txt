@@ -1,0 +1,26 @@
+
+Step 1: Baseline: create a booking for a different slot to confirm the stack is healthy
+  Baseline booking id=1  status=200  ✓
+
+Step 2: Stop PostgreSQL container
+  postgres stopped  ✓
+
+Step 3: Attempt booking with DB unavailable (expect 5xx or connection error)
+  Request failed as expected: 500  ✓
+
+Step 4: Restart PostgreSQL and wait for the app to reconnect
+  postgres started  ✓
+  3 consecutive database reads succeeded after 10s  ✓
+  Persisted pre-bookings for the slot before retry: 0
+
+Step 5: Retry the booking: must succeed and must not duplicate
+  Retry booking id=2  status=200  ✓
+
+Step 6: Verify no duplicate: GET booking detail + slot timeline
+  Booking 2 is_pending=True  ✓
+  Timeline shows exactly 1 booking in slot  ✓
+
+=== Recovery test PASSED ===
+  Outage detected: True
+  Retry booking id: 2
+  No duplicates: 1 booking in slot  ✓

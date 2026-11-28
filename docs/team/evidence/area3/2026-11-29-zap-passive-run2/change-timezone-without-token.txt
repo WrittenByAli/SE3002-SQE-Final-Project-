@@ -1,0 +1,2 @@
+# Command: anonymous POST /change-timezone with a form field but no CSRF token
+HTTP 400

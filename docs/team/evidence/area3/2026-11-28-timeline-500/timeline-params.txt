@@ -1,0 +1,2 @@
+without repeat params -> 500 
+with repeat_frequency=NEVER&repeat_interval=0 -> 200 ['all_days_available', 'blockings', 'bookings', 'cancellations', 'candidates', 'concurrent_pre_bookings', 'conflicting_candidates', 'conflicts', 'nonbookable_periods', 'num_conflicts', 'num_days_available', 'overridable_blockings', 'pre_bookings', 'pre_conflicts', 'rejections', 'room_id', 'unbookable_hours']

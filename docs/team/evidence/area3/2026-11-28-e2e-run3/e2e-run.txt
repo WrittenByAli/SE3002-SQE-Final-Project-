@@ -1,0 +1,283 @@
+
+Running 17 tests using 1 worker
+
+  ok  1 [chromium] › security\access-matrix.spec.ts:50:3 › Access matrix: role × action decisions › user1 can pre-book R1 (allowed, 200) (6.2s)
+  ok  2 [chromium] › security\access-matrix.spec.ts:72:3 › Access matrix: role × action decisions › user1 cannot direct-book R1 (denied, 403) (3.1s)
+  ok  3 [chromium] › security\access-matrix.spec.ts:92:3 › Access matrix: role × action decisions › user1 cannot approve a booking (denied, 403) (1.2s)
+  ok  4 [chromium] › security\access-matrix.spec.ts:107:3 › Access matrix: role × action decisions › mgr1 can approve a pending booking (allowed, 200) (426ms)
+  ok  5 [chromium] › security\access-matrix.spec.ts:124:3 › Access matrix: role × action decisions › user1 cannot reject a booking (denied, 403) (662ms)
+  ok  6 [chromium] › security\access-matrix.spec.ts:138:3 › Access matrix: role × action decisions › anonymous POST without CSRF token cannot create a booking (denied, 400) (50ms)
+  x   7 [chromium] › security\access-matrix.spec.ts:145:3 › Access matrix: role × action decisions › anonymous user cannot read a booking (denied) (818ms)
+  x   8 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:60:3 › UC-A1: rule violation then corrected booking › BR1 EP past-start rejected then corrected booking created as pending (30.8s)
+  ok  9 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:111:3 › UC-A1: rule violation then corrected booking › BR1 BVA 8-day span rejected then 6-day accepted as pending (1.1s)
+  ok 10 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:153:3 › UC-A1: rule violation then corrected booking › BR1 schema end-before-start rejected then corrected (285ms)
+  ok 11 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:190:3 › UC-A1: rule violation then corrected booking › FR-A3 missing reason field returns validation error (160ms)
+  ok 12 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:221:3 › UC-A1: rule violation then corrected booking › FR-A5 unauthorised user gets 403 (92ms)
+  x  13 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:71:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→accepted: user1 views accepted booking status via keyboard (8.3s)
+  x  14 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:127:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→rejected: user1 views rejected booking status via keyboard (16.2s)
+  x  15 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:179:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending state: user1 views pending booking via keyboard (8.1s)
+  x  16 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:206:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: My-bookings link reachable by Tab from page load (5.2s)
+  x  17 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:232:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: booking row activatable by Enter key (20.6s)
+
+
+  1) [chromium] › security\access-matrix.spec.ts:145:3 › Access matrix: role × action decisions › anonymous user cannot read a booking (denied) 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403]
+
+      147 |     const anonymous = await playwright.request.newContext({ baseURL });
+      148 |     const r = await anonymous.get(`/rooms/api/bookings/${bookingId}`);
+    > 149 |     expect([401, 403]).toContain(r.status());
+          |                        ^
+      150 |     await anonymous.dispose();
+      151 |   });
+      152 |
+        at D:\SQE Project\tests\team\e2e\security\access-matrix.spec.ts:149:24
+
+    Error Context: ..\reports\e2e\test-results\security-access-matrix-Acc-decc2-nnot-read-a-booking-denied--chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\security-access-matrix-Acc-decc2-nnot-read-a-booking-denied--chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\security-access-matrix-Acc-decc2-nnot-read-a-booking-denied--chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:60:3 › UC-A1: rule violation then corrected booking › BR1 EP past-start rejected then corrected booking created as pending 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Book' }).first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Book' }).first() with timeout 20000ms
+      - waiting for getByRole('button', { name: 'Book' }).first()
+
+
+      86 |     // R1 is the only seeded room; click its Book button
+      87 |     const bookBtn = page.getByRole('button', { name: 'Book' }).first();
+    > 88 |     await expect(bookBtn).toBeVisible({ timeout: 20_000 });
+         |                           ^
+      89 |     await bookBtn.click();
+      90 |
+      91 |     // BookRoomModal: confirm pre-booking notice, fill form
+        at D:\SQE Project\tests\team\e2e\tests\uc-a1-rule-violation-correction.spec.ts:88:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a1-rule-violation-0b876--booking-created-as-pending-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a1-rule-violation-0b876--booking-created-as-pending-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a1-rule-violation-0b876--booking-created-as-pending-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a1-rule-violation-0b876--booking-created-as-pending-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a1-rule-violation-0b876--booking-created-as-pending-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:71:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→accepted: user1 views accepted booking status via keyboard 
+
+    Error: My Bookings link reachable by Tab
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      94 |       if (await myBookingsHasFocus(page)) { myBookingsFocused = true; break; }
+      95 |     }
+    > 96 |     expect(myBookingsFocused, 'My Bookings link reachable by Tab').toBe(true);
+         |                                                                    ^
+      97 |     await page.keyboard.press('Enter');
+      98 |
+      99 |     // My Bookings calendar/list loads
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:96:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d4b6c-booking-status-via-keyboard-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d4b6c-booking-status-via-keyboard-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-d4b6c-booking-status-via-keyboard-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d4b6c-booking-status-via-keyboard-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-d4b6c-booking-status-via-keyboard-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:127:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→rejected: user1 views rejected booking status via keyboard 
+
+    Error: My Bookings link reachable by Tab
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      148 |       if (await myBookingsHasFocus(page)) { focused = true; break; }
+      149 |     }
+    > 150 |     expect(focused, 'My Bookings link reachable by Tab').toBe(true);
+          |                                                          ^
+      151 |     await page.keyboard.press('Enter');
+      152 |     await page.waitForURL(/my_bookings/, { timeout: 15_000 });
+      153 |
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:150:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-9949c-booking-status-via-keyboard-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-9949c-booking-status-via-keyboard-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-9949c-booking-status-via-keyboard-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-9949c-booking-status-via-keyboard-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-9949c-booking-status-via-keyboard-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:179:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending state: user1 views pending booking via keyboard 
+
+    Error: My Bookings link reachable by Tab
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      191 |       if (await myBookingsHasFocus(page)) { focused = true; break; }
+      192 |     }
+    > 193 |     expect(focused, 'My Bookings link reachable by Tab').toBe(true);
+          |                                                          ^
+      194 |     await page.keyboard.press('Enter');
+      195 |     await page.waitForURL(/my_bookings/, { timeout: 15_000 });
+      196 |
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:193:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-af9aa-ending-booking-via-keyboard-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-af9aa-ending-booking-via-keyboard-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-af9aa-ending-booking-via-keyboard-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-af9aa-ending-booking-via-keyboard-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-af9aa-ending-booking-via-keyboard-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:206:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: My-bookings link reachable by Tab from page load 
+
+    Error: A11y defect: My Bookings link not reachable by Tab within 15 keypresses
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      221 |     expect(reachable,
+      222 |       'A11y defect: My Bookings link not reachable by Tab within 15 keypresses'
+    > 223 |     ).toBe(true);
+          |       ^
+      224 |   });
+      225 |
+      226 |
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:223:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d16b9-hable-by-Tab-from-page-load-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d16b9-hable-by-Tab-from-page-load-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-d16b9-hable-by-Tab-from-page-load-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-d16b9-hable-by-Tab-from-page-load-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-d16b9-hable-by-Tab-from-page-load-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:232:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: booking row activatable by Enter key 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[class*="booking"], [class*="reservation"]').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[class*="booking"], [class*="reservation"]').first() with timeout 15000ms
+      - waiting for locator('[class*="booking"], [class*="reservation"]').first()
+
+
+      240 |     // Wait for at least one booking entry to render
+      241 |     await expect(page.locator('[class*="booking"], [class*="reservation"]').first())
+    > 242 |       .toBeVisible({ timeout: 15_000 });
+          |        ^
+      243 |
+      244 |     // Tab until a booking element receives focus
+      245 |     let rowFocused = false;
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:242:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-0f8c1-ow-activatable-by-Enter-key-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-0f8c1-ow-activatable-by-Enter-key-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-0f8c1-ow-activatable-by-Enter-key-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-0f8c1-ow-activatable-by-Enter-key-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-0f8c1-ow-activatable-by-Enter-key-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7 failed
+    [chromium] › security\access-matrix.spec.ts:145:3 › Access matrix: role × action decisions › anonymous user cannot read a booking (denied) 
+    [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:60:3 › UC-A1: rule violation then corrected booking › BR1 EP past-start rejected then corrected booking created as pending 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:71:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→accepted: user1 views accepted booking status via keyboard 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:127:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending→rejected: user1 views rejected booking status via keyboard 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:179:3 › UC-A2: view booking status and room timeline (keyboard-only) › BR3 pending state: user1 views pending booking via keyboard 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:206:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: My-bookings link reachable by Tab from page load 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:232:3 › UC-A2: view booking status and room timeline (keyboard-only) › A11y: booking row activatable by Enter key 
+  10 passed (2.1m)
