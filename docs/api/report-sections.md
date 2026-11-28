@@ -89,6 +89,8 @@ The canonical detailed log is [`docs/ai-use/fahima-ai-log.md`](../ai-use/fahima-
 | 008 | 2026-11-28 | Demonstrated temporary spec changes and regeneration; recorded that API testing could not start because Git Bash failed before pytest. |
 | 009 | 2026-11-28 | Wrote evidence-based API weaknesses and ready-to-paste issues; marked duplicate prevention as an assumption. |
 | 010 | 2026-11-28 | Prepared these report sections from recorded run outputs, docs and test IDs; listed submission checks below. |
+| 011 | 2026-11-28 | Audited Area 2 completeness against the assignment, checked ignored files and screenshot requirements, and recorded outstanding review items. |
+| 012 | 2026-11-28 | Reviewed the user's completed full test and coverage run; saved the 382-test transcript, updated coverage and report counts, and kept all 37 failures visible. |
 
 ### Verify these claims before submitting
 

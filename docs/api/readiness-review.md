@@ -15,7 +15,7 @@ Reviewed against `SQE_Final_Project Fall 2026.pdf`, page 2 (API/integration and 
 | Functional requirements and traceability | `docs/team/01-scope-draft.md` defines `FR-A1` through `FR-B5`, but labels itself a draft. The report traceability table now maps the API cases and business rules to those IDs. | Ask the team to confirm the draft catalogue. A dedicated live collision-approval test for `FR-B4` was not found in the reviewed test ID inventory; verify and add it if retained. |
 | AI disclosure | `docs/ai-use/fahima-ai-log.md` and numbered prompts in `docs/ai-use/prompts/`. | Present in the Fahima-specific path. Confirm with the group/instructor whether the shared `docs/team/ai-use-record.md` must also be updated. |
 | Reproducible setup and synthetic users | `docs/api/setup.md`; `.env` and `.env.test` are ignored. | Documented and previously run successfully; do not disclose or commit local secret files. |
-| GitHub task and PR | Task issue #11 and PR #12 are open; PR #12 targets `test/a2-testgen` and closes #11. | Work is pushed. PR #12 is stacked on open PR #10; after #10 merges, retarget #12 to `main` and request a teammate review. |
+| GitHub task and PR | Issue #11 remains open. PR #12 and PR #10 are merged. Follow-up PR #15 targets `main` and contains the latest raw run and report corrections. | Work and evidence are pushed. PR #15 has CI checks running and needs one non-author approval. Merging it should close issue #11. |
 
 ## What is not required right now
 
@@ -35,5 +35,5 @@ No upstream/application source or upstream tests were changed by Area 2. This re
 1. Review each of the 37 failed cases in the saved transcript. Separate actual app behavior from assumptions or spec/test-basis mismatches; keep the tests unchanged until the expected behavior is confirmed.
 2. Decide with the team whether duplicate-create prevention is a product requirement; do not label it an upstream defect until confirmed.
 3. Confirm the draft functional-requirement catalogue and add/verify a dedicated `FR-B4` collision test if it remains in scope.
-4. After PR #10 merges, retarget PR #12 to `main`, request review from another member, and wait for the required review and CI gate.
+4. Request review from another member on PR #15 and wait for its CI gate. PR #10 and PR #12 are already merged; PR #15 targets `main` directly.
 5. Before submission, ensure defects requiring GitHub tracking have actual Issues, and reconcile the Fahima AI log with the shared AI-use record requirement.
