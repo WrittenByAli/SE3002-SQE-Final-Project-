@@ -50,6 +50,8 @@ Req/s = measured requests (create + timeline) / 60; k6's printed rate also inclu
 | 1vu-r2 | 1 | 156.87ms | 91.9ms | 98 | 1.63 | 0.00% (0/98) | Yes | `docs/team/evidence/area3/2026-11-29-k6-500ms-1vu-r2/k6-output.txt` |
 | 5vu-r1 | 5 | 230.45ms | 109.2ms | 494 | 8.23 | 0.00% (0/494) | Yes | `docs/team/evidence/area3/2026-11-29-k6-500ms-5vu-r1/k6-output.txt` |
 | 5vu-r2 | 5 | 142.57ms | 80.26ms | 518 | 8.63 | 0.00% (0/518) | Yes | `docs/team/evidence/area3/2026-11-29-k6-500ms-5vu-r2/k6-output.txt` |
+| 1vu-r3 | 1 | 116.09ms | 62.65ms | 104 | 1.73 | 0.00% (0/104) | Yes | `docs/team/evidence/area3/2026-11-29-k6-rerun/k6-1vu-results-and-5vu-start.png` |
+| 5vu-r3 | 5 | 148.28ms | 98.47ms | 512 | 8.53 | 0.00% (0/512) | Yes | `docs/team/evidence/area3/2026-11-29-k6-rerun/k6-5vu-results.png` |
 
 **EC3 verdict: met** in all four runs: booking-create p95 below 500 ms and error rate below 1 %.
 

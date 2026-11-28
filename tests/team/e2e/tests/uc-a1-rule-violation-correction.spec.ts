@@ -196,7 +196,7 @@ test.describe('UC-A1: rule violation then corrected booking', () => {
    * Exception flow E1: request without a reason.
    * Precondition: booking_reason_required is 'always' (Indico default, not changed by the seed).
    */
-  test('FR-A3 missing reason field returns validation error', async ({ request }) => {
+  test('FR-A2 missing reason field returns validation error', async ({ request }) => {
     const cfg = await request.get('/rooms/api/config', { headers: apiHeaders('user1') });
     expect((await cfg.json()).booking_reason_required, 'precondition').toBe('always');
 
@@ -287,7 +287,7 @@ test.describe('UC-A1 on screen', () => {
     await expect(times.nth(0)).toHaveValue('07:00');
   });
 
-  test('FR-A3 UI E1: a booking cannot be submitted without a reason', async ({ page, request }) => {
+  test('FR-A2 UI E1: a booking cannot be submitted without a reason', async ({ page, request }) => {
     let createRequests = 0;
     page.on('request', (r) => { if (r.url().includes('/rooms/api/booking/create')) createRequests += 1; });
 
