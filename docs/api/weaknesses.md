@@ -27,6 +27,8 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 
 **Severity:** High. **Priority:** P1.
 
+Filed for triage as [GitHub issue #19](https://github.com/WrittenByAli/SE3002-SQE-Final-Project-/issues/19); severity is provisionally labelled major pending team review.
+
 ---
 
 ## 2. Offset-bearing RFC 3339 date-times cause HTTP 500
@@ -53,6 +55,8 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 **Actual:** HTTP 500 JSON with `AssertionError: expected naive datetime`.
 
 **Severity:** High. **Priority:** P1.
+
+Filed for triage as [GitHub issue #20](https://github.com/WrittenByAli/SE3002-SQE-Final-Project-/issues/20); severity is provisionally labelled major pending team review.
 
 ---
 

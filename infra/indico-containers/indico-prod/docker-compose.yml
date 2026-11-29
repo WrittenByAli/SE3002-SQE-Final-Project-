@@ -27,6 +27,11 @@ services:
     volumes:
       - 'archive:/opt/indico/archive' # file storage
       - 'customization:/opt/indico/custom'
+      # SQE team: accessibility override for the Room Booking screens (docs/team/accessibility.md)
+      - type: bind
+        source: ./customization/js
+        target: /opt/indico/custom/js
+        read_only: true
       - 'static-files:/opt/indico/static-shared'
       - 'indico-logs:/opt/indico/log' # logs
       - type: bind
