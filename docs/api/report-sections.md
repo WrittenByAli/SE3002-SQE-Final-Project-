@@ -12,7 +12,7 @@ The latest completed **full API suite** collected 382 tests and finished with **
 | Boundary value analysis (BVA) | 15 | 11 | 4 | Failed cases: `API-0006`, `API-0235`, `API-0248`, `API-0282`. The first three exercise malformed/below-minimum identifiers; `API-0282` exercises empty reject reason and reached HTTP 500. |
 | Decision table | 80 | 80 | 0 | All generated combinations passed in the full run. Rule IDs are `BR1`, `BR2`, `BR3_REJECT`, `BR3_CANCEL`, `BR4_DIRECT`, and `BR4_PREBOOK`. |
 | State transitions | 9 | 9 | 0 | All allowed transitions and selected disallowed transitions passed, including unchanged-state checks on rejected transitions. |
-| Repeated requests | 2 | 0 | 2 | Identical sequential and rapid concurrent create requests each produced separate records. Duplicate prevention is a stated Area 2 test requirement, but an upstream idempotency guarantee was not found; disclose this test-basis assumption. |
+| Repeated requests | 2 | 0 | 2 | The assignment PDF p. 2 explicitly requires no duplicate records. Identical sequential and rapid concurrent requests each produced separate records; both failures are tracked in Issue #25 (Major/P2 provisional, triage pending). The upstream contract does not specify the implementation mechanism. |
 | Cross-workflow | 1 | 1 | 0 | A booking created in workflow A was read and approved in workflow B; read-back confirmed the state change. |
 | Existing lower-role checks | 2 | 2 | 0 | Booker denial of moderation and direct booking both passed. |
 | Added coverage probes (not the above techniques) | 4 | 4 | 0 | All four probes passed in the latest saved run. |
@@ -38,7 +38,7 @@ The 31 EP and four BVA failures are counted by case IDs in the saved latest full
 | `BR4_DIRECT-001`–`BR4_DIRECT-016` | `FR-A5`; `BR4`: direct-book access by room reservability, visibility, confirmation setting and explicit permission. | 16 decision combinations; passed. |
 | `BR4_PREBOOK-001`–`BR4_PREBOOK-016` | `FR-A4`/`FR-A5`; `BR4`: prebook access by room reservability, visibility, confirmation setting and explicit permission. | 16 decision combinations; passed. |
 | `pending-to-accepted-approve`; `pending-to-rejected-reject`; `accepted-to-rejected-reject`; `pending-to-cancelled-cancel`; `accepted-to-cancelled-cancel`; `pending-to-denied-approve`; `accepted-to-denied-approve`; `rejected-to-denied-cancel`; `cancelled-to-denied-approve` | Area 2 checklist: every allowed transition plus a disallowed transition from each state; `BR2` and `BR3`. | 9 state-transition scenarios; passed. |
-| `test_repeated_booking_requests_do_not_create_duplicates`; `test_rapid_concurrent_booking_requests_do_not_create_duplicates` | Area 2 checklist: repeated requests / no duplicate records. | Both failed; sequential IDs 161/162 and concurrent IDs 163/164 were distinct. Idempotency intent remains a test-basis assumption. |
+| `test_repeated_booking_requests_do_not_create_duplicates`; `test_rapid_concurrent_booking_requests_do_not_create_duplicates` | Assignment PDF p. 2 API/integration criterion: repeated requests must not create duplicates. | Both failed; sequential IDs 161/162 and concurrent IDs 163/164 were distinct. Filed as Issue #25; no assertion was changed. |
 | No separately named case identified | `FR-B4`: approving a colliding pre-booking is refused unless forced. | The reviewed test ID inventory does not show a dedicated collision scenario. Confirm and add one if this draft requirement remains in scope. |
 | `test_workflow_b_reads_and_changes_workflow_a_record` | Shared record / cross-workflow visibility in Area 2 tasks and `docs/api/context.md`. | Passed; workflow B observed and changed the reservation created by workflow A. |
 | `test_lower_privileged_role_cannot_moderate`; `test_lower_privileged_role_cannot_direct_book_confirmation_room` | `BR2`, `BR4`; Area 2 role checks. | Both passed. |
@@ -57,7 +57,7 @@ The prior saved transcript and `docs/api/suspected-defects.md` provide detailed 
 - A malformed principal JSON type (`user: 1`) returned HTTP 500 instead of a validation response.
 - Empty reject reason returned HTTP 500 with a generic database-error body; read-back showed the reservation unchanged.
 - Malformed booking-action identifiers returned 405 where the test basis expected 404.
-- Identical create requests returned distinct booking IDs. The expected no-duplicate behavior is an assumption requiring product confirmation.
+- Identical create requests returned distinct booking IDs, violating the explicit no-duplicate assignment criterion; Issue #25 is open for triage and remediation.
 - Error-format header values were accepted on successful requests; this is a contract/test-basis mismatch because the header selects error representation rather than validating successful input.
 - Empty/omitted create reason returned 422 under the seeded configuration where booking reason is required. Treat this as configuration-dependent, not a general defect.
 
@@ -98,8 +98,8 @@ The canonical detailed log is [`docs/ai-use/fahima-ai-log.md`](../ai-use/fahima-
 2. **Review all 37 failures against the source and test basis.** In particular, X-Requested-With is not validated as a business input, while omitted repeat_frequency produced HTTP 500 and duplicate creates returned distinct booking IDs. Preserve the failures and document mismatches; do not call them all confirmed application defects without review.
 3. **Use the regenerated coverage report from the same run.** It reports 25/26 documented status pairs, 8/9 response schema references, and 101 schema-invalid logged bodies out of 1,755 exchanges.
 4. **Confirm expected versus actual rule basis:** BR1–BR4 are based on the scope draft; some decision-table combinations in `rules.yaml` explicitly need more live verification.
-5. **Confirm duplicate prevention is an intended requirement** with the team/product owner. Upstream docs/source did not establish an idempotency guarantee.
+5. **Triage Issue #25 and agree on the implementation.** The no-duplicate expected result is explicit in the assignment PDF; the upstream docs/source do not prescribe an idempotency mechanism. Keep both failing assertions until a fix is verified.
 6. **Confirm the seeded configuration** for `booking_reason_required=always` before describing empty create-reason rejection as a defect.
 7. **Confirm the draft FR catalogue with the team** and specifically verify that `FR-B4` collision rejection has a dedicated live API test if it remains in scope.
 8. **Confirm the finalized AI log is acceptable to the instructor** and that the prompt files and shared team AI-use record requirements are both met. This workspace contains the Fahima-specific log and prompt archive under `docs/ai-use/`.
-9. **Check whether each weakness has a GitHub issue** if your final report claims defects were formally logged. `docs/api/weaknesses.md` contains paste-ready issue text; those drafts are not themselves GitHub issues.
+9. **Check whether each weakness has a GitHub issue** if your final report claims defects were formally logged. Issues #19, #20, and #25 are filed; other weakness entries remain drafts unless separately linked.
