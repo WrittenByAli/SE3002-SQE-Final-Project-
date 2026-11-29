@@ -3,8 +3,12 @@
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './support/env';
 
+// Scope assumption A-4: the server runs on UTC and judges "past" by date, so the tests must too.
+process.env.TZ = 'UTC';
+
 export default defineConfig({
-  testDir: './tests',
+  testDir: '.',
+  testMatch: ['tests/**/*.spec.ts', 'security/**/*.spec.ts'],
   outputDir: '../reports/e2e/test-results',
   fullyParallel: false,          // tests share one app instance; keep runs deterministic
   workers: 1,
@@ -14,6 +18,7 @@ export default defineConfig({
              ['junit', { outputFile: '../reports/e2e/junit.xml' }]],
   use: {
     baseURL: env.INDICO_BASE_URL,
+    timezoneId: 'UTC',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

@@ -27,6 +27,8 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 
 **Severity:** High. **Priority:** P1.
 
+Filed for triage as [GitHub issue #19](https://github.com/WrittenByAli/SE3002-SQE-Final-Project-/issues/19); severity is provisionally labelled major pending team review.
+
 ---
 
 ## 2. Offset-bearing RFC 3339 date-times cause HTTP 500
@@ -53,6 +55,8 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 **Actual:** HTTP 500 JSON with `AssertionError: expected naive datetime`.
 
 **Severity:** High. **Priority:** P1.
+
+Filed for triage as [GitHub issue #20](https://github.com/WrittenByAli/SE3002-SQE-Final-Project-/issues/20); severity is provisionally labelled major pending team review.
 
 ---
 
@@ -114,13 +118,13 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 
 - **Endpoint:** `POST /rooms/api/booking/create`.
 - **Reproduction:** Submit the same valid prebooking body twice sequentially, then repeat with two simultaneous requests.
-- **Observed response:** Sequential calls both returned HTTP 200 with booking IDs **161** and **162**. Two rapid concurrent calls both returned HTTP 200 with IDs **163** and **164**. Each reservation could be read back. Exact request bodies and assertions are in [api-pytest-run.txt](evidence/api-pytest-run.txt).
-- **Expected:** The Area 2 task explicitly asks that identical repeated requests create no duplicates. **This is a test-basis assumption**, not a guarantee found in the upstream API contract; the product owner should confirm idempotency is intended before treating this as an upstream defect.
+- **Observed response:** In the latest saved run, sequential calls both returned HTTP 200 with booking IDs **161** and **162**. Two rapid concurrent calls both returned HTTP 200 with IDs **163** and **164**. Each reservation could be read back. The request and assertions are in [api-pytest-final-run.txt](evidence/api-pytest-final-run.txt) under `test_repeated_booking_requests_do_not_create_duplicates` and `test_rapid_concurrent_booking_requests_do_not_create_duplicates`.
+- **Expected:** The assignment PDF explicitly requires repeated requests to create no duplicates (p. 2, API/integration criterion). The upstream API contract does not describe how duplicate requests should be handled, so the implementation approach needs triage; the no-duplicate test expectation is not an assumption.
 - **Likely root cause:** The create endpoint has no idempotency key or duplicate-request guard, and each request independently inserts a new reservation. This is an inference from the observed distinct records.
-- **Severity:** Moderate to High if clients retry after a timeout. **Likelihood 3 × impact 4 = 12/25.**
-- **Proposed fix:** If idempotency is required, accept an idempotency key and enforce it transactionally with a unique constraint/recorded response. Do not deduplicate solely by matching time/room/reason because two intentional bookings may share those values.
+- **Severity:** Major (provisional; team triage pending). **Priority:** P2 (provisional). **Likelihood 3 × impact 4 = 12/25.**
+- **Proposed fix:** Choose a request identity strategy that prevents a retry from persisting a second reservation, and enforce it transactionally. Do not deduplicate solely by matching time/room/reason because two intentional bookings may share those values.
 
-### GitHub Issue draft
+### Filed GitHub Issue #25
 
 **Title:** Repeated identical booking create requests create duplicate reservations
 
@@ -135,11 +139,13 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 
 3. Read both returned booking IDs back.
 
-**Expected:** If create is intended to be idempotent, the retry returns the original booking or a documented duplicate response, and only one reservation exists. Confirm this product rule before implementation.
+**Expected:** The repeated request must not create a duplicate reservation, as required by the assignment PDF p. 2. Returning the original record or a documented duplicate response is a possible implementation; that choice is for triage.
 
 **Actual:** Both requests returned HTTP 200 and created distinct bookings (IDs 161 and 162 in the recorded run). Concurrent repeats also created IDs 163 and 164.
 
-**Severity:** Moderate (elevated for retrying clients). **Priority:** P2, pending confirmation that idempotency is a product requirement.
+**Severity:** Major (provisional). **Priority:** P2 (provisional). Triage is pending.
+
+Filed as [GitHub issue #25](https://github.com/WrittenByAli/SE3002-SQE-Final-Project-/issues/25).
 
 ---
 
@@ -197,6 +203,6 @@ This list is based on live responses recorded in the 2026-11-27 API run. It sepa
 
 ## Scope notes
 
-- The repeated-create issue needs team confirmation because the API currently has no stated idempotency guarantee; duplicate prevention was explicitly required by the Area 2 testing task.
+- The repeated-create result is filed as issue #25. The assignment explicitly requires no duplicate records; the upstream API contract does not specify the implementation or idempotency mechanism, so triage should decide the fix and severity without weakening the tests.
 - Other observed contract differences—such as `X-Requested-With` values not being validated on successful requests, empty create reasons being rejected under the seeded `booking_reason_required=always` configuration, and explicit `user: null` being rejected—are documented in [suspected-defects.md](suspected-defects.md) but are not listed here as confirmed upstream defects. They are contract, test-basis, or configuration decisions.
 - No live response or request value in this document is fabricated. Transient booking IDs and timestamps above are from the saved local test transcript and will differ after reseeding.

@@ -1,0 +1,146 @@
+
+Running 21 tests using 1 worker
+
+  ok  1 [chromium] › security\access-matrix.spec.ts:50:3 › Access matrix: role × action decisions › user1 can pre-book R1 (allowed, 200) (966ms)
+  ok  2 [chromium] › security\access-matrix.spec.ts:72:3 › Access matrix: role × action decisions › user1 cannot direct-book R1 (denied, 403) (167ms)
+  ok  3 [chromium] › security\access-matrix.spec.ts:92:3 › Access matrix: role × action decisions › user1 cannot approve a booking (denied, 403) (334ms)
+  ok  4 [chromium] › security\access-matrix.spec.ts:107:3 › Access matrix: role × action decisions › mgr1 can approve a pending booking (allowed, 200) (402ms)
+  ok  5 [chromium] › security\access-matrix.spec.ts:124:3 › Access matrix: role × action decisions › user1 cannot reject a booking (denied, 403) (286ms)
+  ok  6 [chromium] › security\access-matrix.spec.ts:138:3 › Access matrix: role × action decisions › anonymous POST without CSRF token cannot create a booking (denied, 400) (133ms)
+  ok  7 [chromium] › security\access-matrix.spec.ts:145:3 › Access matrix: role × action decisions › anonymous user cannot read a booking (denied) (384ms)
+  ok  8 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:61:3 › UC-A1: rule violation then corrected booking › BR1 EP past-start rejected then corrected booking created as pending (9.8s)
+  ok  9 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:120:3 › UC-A1: rule violation then corrected booking › BR1 BVA 8-day span rejected then 6-day accepted as pending (446ms)
+  ok 10 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:162:3 › UC-A1: rule violation then corrected booking › BR1 schema end-before-start rejected then corrected (3.0s)
+  ok 11 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:198:3 › UC-A1: rule violation then corrected booking › FR-A3 missing reason field returns validation error (278ms)
+  ok 12 [chromium] › tests\uc-a1-rule-violation-correction.spec.ts:220:3 › UC-A1: rule violation then corrected booking › FR-A5 unauthorised user gets 403 (167ms)
+  ok 13 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:31:3 › UC-A2: view booking status (keyboard only) › BR3 pending→accepted: user1 sees the accepted status (7.0s)
+  ok 14 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:44:3 › UC-A2: view booking status (keyboard only) › BR3 pending→rejected: user1 sees the rejected status (6.0s)
+  ok 15 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:58:3 › UC-A2: view booking status (keyboard only) › BR3 pending: user1 sees the status and cancels with the keyboard (6.6s)
+  ok 16 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:76:3 › UC-A2: view booking status (keyboard only) › A11y: the Room Booking menu and "My Bookings" work from the keyboard (4.5s)
+  x  17 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard (9.0s)
+  ok 18 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:119:3 › UC-A2: view booking status (keyboard only) › A11y: the rejection reason can be read without a mouse (5.2s)
+  ok 19 [chromium] › tests\usability.spec.ts:33:3 › Usability task tests › Task A: over-limit range is explained on screen, corrected, then confirmed (BR1) (7.3s)
+  ok 20 [chromium] › tests\usability.spec.ts:55:3 › Usability task tests › Task B: moderator approves a pending booking from the bookings list (5.4s)
+  ok 21 [chromium] › tests\usability.spec.ts:71:3 › Usability task tests › Keyboard only: user1 can search for and pre-book R1 (6.6s)
+
+
+  1) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard 
+
+    Error: booking card not reached in 60 Tab presses. Focus order:
+    1. A ""
+    2. DIV "Uma Useruser1@sqe.example.invalidMy Prof"
+    3. BODY
+    4. A "Room Booking"
+    5. A "Book a Room"
+    6. A "List of Rooms"
+    7. A "Bookings"
+    8. DIV "Room Booking menu"
+    9. BUTTON "Building"
+    10. BUTTON "Min. Capacity"
+    11. BUTTON "Show only..."
+    12. BUTTON ""
+    13. BUTTON "Used"
+    14. BUTTON "All"
+    15. BUTTON "Unused"
+    16. BUTTON ""
+    17. BUTTON ""
+    18. INPUT[text] ""
+    19. BUTTON ""
+    20. BODY
+    21. A ""
+    22. DIV "Uma Useruser1@sqe.example.invalidMy Prof"
+    23. BODY
+    24. A "Room Booking"
+    25. A "Book a Room"
+    26. A "List of Rooms"
+    27. A "Bookings"
+    28. DIV "Room Booking menu"
+    29. BUTTON "Building"
+    30. BUTTON "Min. Capacity"
+    31. BUTTON "Show only..."
+    32. BUTTON ""
+    33. BUTTON "Used"
+    34. BUTTON "All"
+    35. BUTTON "Unused"
+    36. BUTTON ""
+    37. BUTTON ""
+    38. INPUT[text] ""
+    39. BUTTON ""
+    40. BODY
+    41. A ""
+    42. DIV "Uma Useruser1@sqe.example.invalidMy Prof"
+    43. BODY
+    44. A "Room Booking"
+    45. A "Book a Room"
+    46. A "List of Rooms"
+    47. A "Bookings"
+    48. DIV "Room Booking menu"
+    49. BUTTON "Building"
+    50. BUTTON "Min. Capacity"
+    51. BUTTON "Show only..."
+    52. BUTTON ""
+    53. BUTTON "Used"
+    54. BUTTON "All"
+    55. BUTTON "Unused"
+    56. BUTTON ""
+    57. BUTTON ""
+    58. INPUT[text] ""
+    59. BUTTON ""
+    60. BODY
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at support\booking.ts:88
+
+      86 |   }
+      87 |   await testInfo.attach(`focus order to ${name}`, { body: order.join('\n'), contentType: 'text/plain' });
+    > 88 |   expect(reached, `${name} not reached in ${max} Tab presses. Focus order:\n${order.join('\n')}`).toBe(true);
+         |                                                                                                   ^
+      89 | }
+      90 |
+        at tabTo (D:\SQE Project\tests\team\e2e\support\booking.ts:88:99)
+        at D:\SQE Project\tests\team\e2e\tests\uc-a2-booking-status-keyboard.spec.ts:113:5
+
+    attachment #1: focus order to booking card (text/plain) ────────────────────────────────────────
+    1. A ""
+    2. DIV "Uma Useruser1@sqe.example.invalidMy Prof"
+    3. BODY
+    4. A "Room Booking"
+    5. A "Book a Room"
+    6. A "List of Rooms"
+    7. A "Bookings"
+    8. DIV "Room Booking menu"
+    9. BUTTON "Building"
+    10. BUTTON "Min. Capacity"
+    11. BUTTON "Show only..."
+    12. BUTTON ""
+    13. BUTTON "Used"
+    14. BUTTON "All"
+    15. BUTT...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-46a98-ist-opens-from-the-keyboard-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-46a98-ist-opens-from-the-keyboard-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\reports\e2e\test-results\tests-uc-a2-booking-status-46a98-ist-opens-from-the-keyboard-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\test-results\tests-uc-a2-booking-status-46a98-ist-opens-from-the-keyboard-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\test-results\tests-uc-a2-booking-status-46a98-ist-opens-from-the-keyboard-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard 
+  20 passed (1.4m)
+playwright exit code: 1 (lines containing API tokens are removed)

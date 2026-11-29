@@ -4,7 +4,7 @@ Run inside the indico-web container:
     docker compose exec -T indico-web /opt/indico/.venv/bin/python - < tests/team/seed/seed_rb.py
 
 Creates (idempotent):
-  * users  admin / user1 / mgr1  (local login, password = "<username>-Pass123!")
+  * users  admin / user1 / mgr1  (local login, password = "<username>-Pass123!-sqe")
   * location "SQE Campus" and room "R1" (reservable, public, needs confirmation, booking_limit_days=7)
   * mgr1 gets the room-level "moderate" permission on R1 (owner field grants nothing in Indico)
   * a personal API token (scope full:everything) for user1 and mgr1
@@ -38,7 +38,7 @@ with app.app_context():
         if ident:
             users[username] = ident.user
             continue
-        identity = Identity(provider='indico', identifier=username, password=f'{username}-Pass123!')
+        identity = Identity(provider='indico', identifier=username, password=f'{username}-Pass123!-sqe')
         user = create_user(f'{username}@sqe.example.invalid',
                            {'first_name': data['first_name'], 'last_name': data['last_name'],
                             'affiliation': 'SQE Test'},

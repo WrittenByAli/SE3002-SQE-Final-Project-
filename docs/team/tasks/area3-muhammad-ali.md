@@ -2,7 +2,7 @@
 
 Skills: `sqe-use-cases`, `sqe-a11y`, `sqe-security`, `sqe-performance`. Agents: `evidence-verifier`, `viva-examiner`.
 Commands: `bash tests/team/run.sh env-reset`, `bash tests/team/run.sh e2e`, `bash tests/team/run.sh perf`.
-Test accounts: `user1` / `mgr1` (password `<username>-Pass123!`), app at http://localhost:8081.
+Test accounts: `user1` / `mgr1` (password `<username>-Pass123!-sqe`), app at http://localhost:8081.
 
 ## 1. Use case specification (3 marks) + automation (6 marks)
 

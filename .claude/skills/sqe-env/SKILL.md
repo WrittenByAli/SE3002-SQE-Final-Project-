@@ -14,7 +14,7 @@ description: "Start, reset, seed, inspect and troubleshoot the local Indico test
 | Stop (keep data) / wipe | `docker compose down` / `docker compose down -v` |
 | Linux shell with Py3.12 + deps | `bash tests/team/run.sh shell` |
 
-Seed data (`tests/team/seed/seed_rb.py`): users `admin`, `user1`, `mgr1` (password `<username>-Pass123!`), location
+Seed data (`tests/team/seed/seed_rb.py`): users `admin`, `user1`, `mgr1` (password `<username>-Pass123!-sqe`), location
 "SQE Campus", room R1 (reservable, public, needs confirmation, `booking_limit_days=7`), `mgr1` has `moderate` on R1,
 API tokens (scope `full:everything`) for user1 + mgr1 → `tests/team/.env.test` (gitignored).
 

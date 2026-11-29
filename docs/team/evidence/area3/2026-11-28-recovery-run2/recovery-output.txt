@@ -1,0 +1,72 @@
+
+Step 1: Baseline: create a booking for a different slot to confirm the stack is healthy
+  Baseline booking id=1  status=200  ✓
+
+Step 2: Stop PostgreSQL container
+  postgres stopped  ✓
+
+Step 3: Attempt booking with DB unavailable (expect 5xx or connection error)
+  Request failed as expected: 500  ✓
+
+Step 4: Restart PostgreSQL and wait for the app to reconnect
+  postgres started  ✓
+  not ready at 3s: HTTPError
+  not ready at 6s: HTTPError
+  not ready at 9s: HTTPError
+  not ready at 13s: HTTPError
+  not ready at 16s: HTTPError
+  not ready at 19s: HTTPError
+  not ready at 22s: HTTPError
+  not ready at 25s: HTTPError
+  not ready at 28s: HTTPError
+  not ready at 31s: HTTPError
+  not ready at 34s: HTTPError
+  not ready at 37s: HTTPError
+  not ready at 40s: HTTPError
+  not ready at 43s: HTTPError
+  not ready at 46s: HTTPError
+  not ready at 50s: HTTPError
+  not ready at 53s: HTTPError
+  not ready at 56s: HTTPError
+  not ready at 59s: HTTPError
+  not ready at 62s: HTTPError
+  not ready at 65s: HTTPError
+  not ready at 68s: HTTPError
+  not ready at 71s: HTTPError
+  not ready at 74s: HTTPError
+  not ready at 77s: HTTPError
+  not ready at 80s: HTTPError
+  not ready at 83s: HTTPError
+  not ready at 86s: HTTPError
+  not ready at 90s: HTTPError
+  not ready at 93s: HTTPError
+  not ready at 96s: HTTPError
+  not ready at 99s: HTTPError
+  not ready at 102s: HTTPError
+  not ready at 105s: HTTPError
+  not ready at 109s: HTTPError
+  not ready at 112s: HTTPError
+  not ready at 115s: HTTPError
+  not ready at 118s: HTTPError
+  not ready at 121s: HTTPError
+  not ready at 124s: HTTPError
+  not ready at 127s: HTTPError
+  not ready at 131s: HTTPError
+  not ready at 134s: HTTPError
+  not ready at 137s: HTTPError
+  not ready at 140s: HTTPError
+  not ready at 143s: HTTPError
+  not ready at 146s: HTTPError
+  not ready at 149s: HTTPError
+  not ready at 152s: HTTPError
+  not ready at 155s: HTTPError
+  not ready at 158s: HTTPError
+  not ready at 161s: HTTPError
+  not ready at 165s: HTTPError
+  not ready at 168s: HTTPError
+  not ready at 171s: HTTPError
+  not ready at 174s: HTTPError
+  not ready at 177s: HTTPError
+  not ready at 180s: HTTPError
+  not ready at 183s: HTTPError
+ERROR: App did not recover within 180 s — aborting recovery test
