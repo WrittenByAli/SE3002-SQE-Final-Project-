@@ -66,11 +66,13 @@ An earlier attempt is invalid and excluded: every request failed because the app
 
 ## 4. Observations
 
-Draft for the owner to check and rewrite in their own words:
-- All four runs met EC3. The highest booking p95 was in one of the 5 VU runs; the other 5 VU run was lower than both 1 VU runs,
-  so these runs do not show latency rising with load from 1 to 5 users.
-- Each VU waits 1 s between iterations, so request rate follows the number of VUs. The runs do not measure maximum capacity.
-- One machine, Docker Desktop, an almost empty database. The figures do not predict production performance.
+All four k6 test runs passed the EC3 requirement. The 95th-percentile response times for both booking creation and timeline reading remained below the 500 ms limit, with no unexpected errors recorded across more than 1,200 requests.
+
+The results did not show a consistent increase in latency when the load increased from 1 to 5 virtual users. The two 1-VU runs recorded booking-creation p95 values of approximately 157 ms, while the 5-VU runs recorded 230 ms and 143 ms. In fact, the second 5-VU run was faster than both 1-VU runs.
+
+The difference between the two 5-VU runs was greater than the difference between the 1-VU and 5-VU results. This indicates noticeable variation between test runs. Local Docker environment conditions may have contributed to this variation, although the results alone cannot confirm its exact cause.
+
+These tests demonstrate that the application handled the tested workload within the required performance limits. However, they do not establish the system's maximum capacity. Since each virtual user waits approximately one second between iterations, five virtual users generated only around six requests per second. Therefore, further testing with higher traffic would be needed to determine how the application performs under heavier, production-level workloads.
 
 ---
 
