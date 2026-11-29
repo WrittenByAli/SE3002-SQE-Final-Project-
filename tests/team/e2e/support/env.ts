@@ -11,6 +11,6 @@ const pairs = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((l) => l.inclu
 
 export const env = Object.fromEntries(pairs) as Record<string, string>;
 export const ACCOUNTS = {
-  user1: { username: 'user1', password: 'user1-Pass123!' },   // booker
-  mgr1: { username: 'mgr1', password: 'mgr1-Pass123!' },      // moderator of room R1
+  user1: { username: 'user1', password: 'user1-Pass123!-sqe' },   // booker
+  mgr1: { username: 'mgr1', password: 'mgr1-Pass123!-sqe' },      // moderator of room R1
 } as const;

@@ -30,12 +30,12 @@ Running 31 tests using 1 worker
   ok 26 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:76:3 › UC-A2: view booking status (keyboard only) › A11y: the Room Booking menu and "My Bookings" work from the keyboard (3.7s)
   x  27 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard (6.6s)
   ok 28 [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:119:3 › UC-A2: view booking status (keyboard only) › A11y: the rejection reason can be read without a mouse (3.9s)
-  ok 29 [chromium] › tests\usability.spec.ts:33:3 › Usability task tests › Task A: over-limit range is explained on screen, corrected, then confirmed (BR1) (5.5s)
+  ok 29 [chromium] › tests\usability.spec.ts:33:3 › Usability task tests › Task A: over-limit range is explained on screen, corrected, then confirmed (BR1) (4.8s)
   ok 30 [chromium] › tests\usability.spec.ts:55:3 › Usability task tests › Task B: moderator approves a pending booking from the bookings list (4.3s)
   ok 31 [chromium] › tests\usability.spec.ts:71:3 › Usability task tests › Keyboard only: user1 can search for and pre-book R1 (6.0s)
 
 
-  1) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard 
+  1) [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard
 
     Error: booking card not reached in 60 Tab presses. Focus order:
     1. A ""
@@ -130,7 +130,13 @@ Running 31 tests using 1 worker
     12. BUTTON ""
     13. BUTTON "Used"
     14. BUTTON "All"
-    15. BUTT...
+    15. BUTTON "Unused"
+    16. BUTTON ""
+    17. BUTTON ""
+    18. INPUT[text] ""
+    19. BUTTON ""
+    20. BODY
+    ...
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
@@ -152,5 +158,5 @@ Running 31 tests using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   1 failed
-    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard 
+    [chromium] › tests\uc-a2-booking-status-keyboard.spec.ts:105:3 › UC-A2: view booking status (keyboard only) › A11y: a booking in the list opens from the keyboard
   30 passed (2.0m)

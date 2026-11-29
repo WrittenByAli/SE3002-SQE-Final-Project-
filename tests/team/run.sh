@@ -56,7 +56,7 @@ case "$target" in
     mkdir -p "$REPORTS/perf"
     [[ -f "$ROOT/tests/team/.env.test" ]] || { echo "Run: bash tests/team/run.sh env-reset"; exit 1; }
     [[ -n "${1:-}" ]] || { echo "Usage: bash tests/team/run.sh perf <script.js in tests/team/perf/>"; exit 1; }
-    docker run --rm --env-file "$ROOT/tests/team/.env.test" -e K6_BASE_URL=http://host.docker.internal:8081 \
+    docker run --rm --env-file "$ROOT/tests/team/.env.test" -e K6_BASE_URL=http://host.docker.internal:8081 -e K6_VUS="${K6_VUS:-1}" \
       -v "$ROOT/tests/team/perf:/scripts" -v "$REPORTS/perf:/out" grafana/k6:1.3.0 run "/scripts/$1" ;;
   harness)
     "$PY" "$ROOT/tests/team/tools/check_harness.py" ;;

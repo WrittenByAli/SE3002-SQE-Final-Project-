@@ -47,7 +47,7 @@ Wrote /d/SQE/finalproject/SE3002-SQE-Final-Project-/tests/team/.env.test
 
 The script runs `docker compose down -v --remove-orphans`, starts the stack again, waits for Indico, and executes `tests/team/seed/seed_rb.py` in the web container. It creates a global admin (`admin`, `is_admin=True`), regular booker (`user1`), and room moderator (`mgr1`), plus room `R1` (ID 1). The room is public and reservable, requires confirmation, and has `booking_limit_days=7`; `mgr1` receives room-level `moderate` permission. The script creates `full:everything` API tokens for `user1` and `mgr1` and writes them to the ignored `.env.test` file. The seed output and subsequent API calls verified these records and roles are usable.
 
-The seed source defines local-login passwords `admin-Pass123!`, `user1-Pass123!`, and `mgr1-Pass123!`. The seed command ran, but browser login was not needed for the API workflows and was not separately tested. If you want to inspect the admin UI manually, open `http://localhost:8081` and sign in as `admin` with `admin-Pass123!`. The seed does not create an admin API token; the current workflows use the `user1` and `mgr1` tokens.
+The seed source defines local-login passwords `admin-Pass123!-sqe`, `user1-Pass123!-sqe`, and `mgr1-Pass123!-sqe`. The seed command ran, but browser login was not needed for the API workflows and was not separately tested. If you want to inspect the admin UI manually, open `http://localhost:8081` and sign in as `admin` with `admin-Pass123!-sqe`. The seed does not create an admin API token; the current workflows use the `user1` and `mgr1` tokens.
 
 No manual browser setup or screenshot is required for this API setup. The app is already running and the seed accounts are present.
 

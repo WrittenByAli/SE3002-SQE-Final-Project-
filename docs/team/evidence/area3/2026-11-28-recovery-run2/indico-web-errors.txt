@@ -1,0 +1,3 @@
+indico-web-1  | psycopg2.OperationalError: server closed the connection unexpectedly
+indico-web-1  | sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly
+indico-web-1  | ConnectionRefusedError: [Errno 111] Connection refused

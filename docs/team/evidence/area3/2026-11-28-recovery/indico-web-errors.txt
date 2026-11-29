@@ -1,0 +1,14 @@
+indico-web-1  | [uWSGI] getting INI configuration from /etc/uwsgi.ini
+indico-web-1  | detected binary path: /opt/indico/.venv/bin/uwsgi
+indico-web-1  | uwsgi socket 0 bound to TCP address 0.0.0.0:59999 fd 3
+indico-web-1  | /opt/indico/.venv/lib/python3.12/site-packages/sentry_sdk/_compat.py:80: Warning: IMPORTANT: We detected the use of uWSGI in preforking mode without thread support. This might lead to crashing workers. Please run uWSGI with both "--enable-threads" and "--py-call-uwsgi-fork-hooks" for
+indico-web-1  | psycopg2.OperationalError: could not translate host name "indico-postgres" to address: Name or service not known
+indico-web-1  | sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not translate host name "indico-postgres" to address: Name or service not known
+indico-web-1  | Message: '(psycopg2.OperationalError) could not translate host name "indico-postgres" to address: Name or service not known\n\n(Background on this error at: https://sqlalche.me/e/14/e3q8)'
+indico-web-1  | psycopg2.OperationalError: server closed the connection unexpectedly
+indico-web-1  | sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly
+indico-web-1  | Message: '(psycopg2.OperationalError) server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.\n\n[SQL: SELECT EXISTS (SELECT 1 \nFROM users.users \nWHERE users.users.is_system = false) AS anon_1]\n(B
+indico-web-1  | psycopg2.OperationalError: server closed the connection unexpectedly
+indico-web-1  | sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) server closed the connection unexpectedly
+indico-web-1  | KeyError: (<class 'indico.core.settings.proxy.SettingsProxy'>, 'roombooking', 'hide_module_if_unauthorized', frozenset())
+indico-web-1  | sqlalchemy.exc.PendingRollbackError: Can't reconnect until invalid transaction is rolled back. (Background on this error at: https://sqlalche.me/e/14/8s2b)
